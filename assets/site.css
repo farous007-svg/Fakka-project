@@ -26,7 +26,7 @@ p { margin: 0 0 1rem; }
 
 /* Hero */
 .hero { padding: 56px 0 72px; background:
-  radial-gradient(600px 300px at 85% 10%, var(--coin-soft), transparent 70%),
+  radial-gradient(600px 300px at 85% 10%, var(--pink-soft), transparent 70%),
   radial-gradient(700px 400px at 10% 90%, var(--brand-soft), transparent 70%); }
 .hero-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
 .pill { display: inline-block; background: var(--coin-soft); color: var(--text); padding: .3rem .9rem; border-radius: 999px; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
@@ -99,3 +99,14 @@ p { margin: 0 0 1rem; }
 .footer { border-top: 1px solid var(--border); padding: 28px 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; color: var(--muted); }
 .footer p { margin: 0; }
+
+.proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 2rem; }
+.proof strong { display: block; font-family: "Baloo Bhaijaan 2", "Cairo", sans-serif; font-size: 1.8rem; color: var(--brand); line-height: 1.2; }
+.proof p { margin: .4rem 0 0; color: var(--muted); }
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .proof-grid { grid-template-columns: 1fr; } }
+.brand { color: var(--brand); }
+.ps-balance span { color: var(--pink); opacity: 1; }
+.ps-balance { background: #2446c7; }
+.wl-err { color: var(--danger); font-weight: 700; margin-top: 1rem; }
+.pill { background: var(--pink-soft); }

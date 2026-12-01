@@ -1,19 +1,23 @@
-/* Fakka shared design tokens — used by the website and the app */
+/* Ba2y shared design tokens (palette 1: royal blue / light pink / yellow) — used by the website and the app */
 :root {
-  --bg: #f6f7f4;
+  --bg: #f7f8fc;
   --surface: #ffffff;
-  --surface-2: #eef1ec;
-  --text: #13201a;
-  --muted: #5b6b62;
-  --border: #dfe5dd;
-  --brand: #0f8a5f;
-  --brand-strong: #0a6c4a;
-  --brand-soft: #dff3ea;
-  --coin: #e8a317;
-  --coin-soft: #fdf1d6;
+  --surface-2: #eef1fa;
+  --text: #13235e;
+  --muted: #5a6593;
+  --border: #dde2f2;
+  --brand: #2446c7;
+  --brand-strong: #1b37a3;
+  --brand-soft: #e6ebfb;
+  --pink: #ffc2d6;
+  --pink-soft: #ffe8f0;
+  --coin: #ffc93c;
+  --coin-deep: #e0a800;
+  --coin-soft: #fff3cc;
+  --success: #15803d;
   --danger: #c2410c;
   --on-brand: #ffffff;
-  --shadow: 0 10px 30px rgba(15, 40, 25, 0.08);
+  --shadow: 0 10px 30px rgba(19, 35, 94, 0.08);
   --radius: 18px;
   --radius-sm: 12px;
   color-scheme: light;
@@ -21,37 +25,45 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1411;
-    --surface: #141e19;
-    --surface-2: #1b2822;
-    --text: #e8efe9;
-    --muted: #9db0a5;
-    --border: #26362e;
-    --brand: #2fbf87;
-    --brand-strong: #5ad6a3;
-    --brand-soft: #173a2c;
-    --coin: #f2b83a;
-    --coin-soft: #3a2f14;
+    --bg: #0b1230;
+    --surface: #121b45;
+    --surface-2: #1a2560;
+    --text: #eef1ff;
+    --muted: #a9b3e0;
+    --border: #26326f;
+    --brand: #6f8bff;
+    --brand-strong: #9bb0ff;
+    --brand-soft: #1d2a6b;
+    --pink: #ffc2d6;
+    --pink-soft: #3a2340;
+    --coin: #ffc93c;
+    --coin-deep: #e0a800;
+    --coin-soft: #3a3214;
+    --success: #4ade80;
     --danger: #fb923c;
-    --on-brand: #04130c;
+    --on-brand: #0b1230;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1411;
-  --surface: #141e19;
-  --surface-2: #1b2822;
-  --text: #e8efe9;
-  --muted: #9db0a5;
-  --border: #26362e;
-  --brand: #2fbf87;
-  --brand-strong: #5ad6a3;
-  --brand-soft: #173a2c;
-  --coin: #f2b83a;
-  --coin-soft: #3a2f14;
+  --bg: #0b1230;
+  --surface: #121b45;
+  --surface-2: #1a2560;
+  --text: #eef1ff;
+  --muted: #a9b3e0;
+  --border: #26326f;
+  --brand: #6f8bff;
+  --brand-strong: #9bb0ff;
+  --brand-soft: #1d2a6b;
+  --pink: #ffc2d6;
+  --pink-soft: #3a2340;
+  --coin: #ffc93c;
+  --coin-deep: #e0a800;
+  --coin-soft: #3a3214;
+  --success: #4ade80;
   --danger: #fb923c;
-  --on-brand: #04130c;
+  --on-brand: #0b1230;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
@@ -62,7 +74,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Cairo", "Baloo Bhaijaan 2", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
 }
 img, svg { max-width: 100%; display: block; }
@@ -89,8 +101,9 @@ button, input, select { font: inherit; color: inherit; }
 
 .coin-mark {
   width: 36px; height: 36px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffd978, var(--coin) 60%, #b97c06);
-  display: grid; place-items: center; color: #4a3200; font-weight: 900;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,.15);
+  background: var(--coin); border: 3px solid var(--coin-deep);
+  display: grid; place-items: center; color: var(--text-on-coin, #13235e); font-weight: 800;
+  font-family: "Baloo Bhaijaan 2", "Cairo", sans-serif; line-height: 1;
 }
+h1, h2, h3, .wordmark { font-family: "Baloo Bhaijaan 2", "Cairo", sans-serif; }
 :focus-visible { outline: 3px solid var(--coin); outline-offset: 2px; }

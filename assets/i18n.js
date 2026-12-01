@@ -1,9 +1,9 @@
 /* Tiny i18n helper shared by the website and the app.
- * Each page defines window.FAKKA_STRINGS = { en: {...}, ar: {...} } before loading this file.
+ * Each page defines window.BA2Y_STRINGS = { en: {...}, ar: {...} } before loading this file.
  * Elements opt in with data-i18n="key" (text), data-i18n-placeholder="key", data-i18n-aria="key".
  */
 (function () {
-  const STORAGE_KEY = "fakka.lang";
+  const STORAGE_KEY = "ba2y.lang";
 
   function getLang() {
     try {
@@ -17,9 +17,9 @@
   const listeners = [];
 
   function t(key, vars) {
-    const dict = (window.FAKKA_STRINGS || {})[lang] || {};
+    const dict = (window.BA2Y_STRINGS || {})[lang] || {};
     let s = dict[key];
-    if (s == null) s = ((window.FAKKA_STRINGS || {}).en || {})[key] ?? key;
+    if (s == null) s = ((window.BA2Y_STRINGS || {}).en || {})[key] ?? key;
     if (vars) for (const k in vars) s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
     return s;
   }
@@ -55,7 +55,7 @@
     return lang === "ar" ? "⁦" + sign + n + "⁩ ج.م" : sign + "EGP " + n;
   }
 
-  window.FakkaI18n = {
+  window.Ba2yI18n = {
     t, apply, setLang, toggle, money,
     get lang() { return lang; },
     onChange(fn) { listeners.push(fn); },

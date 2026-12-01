@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fakka — Your change, digitally</title>
-  <meta name="description" content="Fakka lets shops give your small change digitally — no more candy instead of coins.">
-  <meta name="theme-color" content="#0f8a5f">
+  <title>Ba2y — No change? Take it on Ba2y</title>
+  <meta name="description" content="Ba2y (الباقي) lets shops send your change to your phone by QR — no more candy instead of change.">
+  <meta name="theme-color" content="#2446c7">
   <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Fakka">
-        <span class="coin-mark" aria-hidden="true">ف</span>
-        <span class="brand-name" data-i18n="brand">Fakka</span>
+      <a class="brand" href="#top" aria-label="Ba2y">
+        <span class="coin-mark" aria-hidden="true">ب</span>
+        <span class="brand-name wordmark" data-i18n="brand">Ba2y</span>
       </a>
       <nav class="nav-links" aria-label="Main">
         <a href="#how" data-i18n="nav.how">How it works</a>
-        <a href="#merchants" data-i18n="nav.merchants">For merchants</a>
+        <a href="#proof" data-i18n="nav.proof">Why now</a>
+        <a href="#merchants" data-i18n="nav.merchants">For shops</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
       <div class="nav-actions">
@@ -38,8 +39,8 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <span class="pill" data-i18n="hero.pill">No coins? No problem.</span>
-          <h1 data-i18n="hero.title">Your change, digitally.</h1>
-          <p class="lead" data-i18n="hero.lead">When the shop has no small change, Fakka sends it straight to your phone. No more candy, tissues, or "keep it" — every piaster is yours.</p>
+          <h1 data-i18n="hero.title">No change? Take it on Ba2y.</h1>
+          <p class="lead" data-i18n="hero.lead">When the shop has no small change, Ba2y sends it straight to your phone. No more candy, tissues, or "keep it" — every piaster is yours.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="app/" data-i18n="cta.tryApp">Try the app</a>
             <a class="btn btn-ghost" href="#waitlist" data-i18n="cta.waitlist">Join the waitlist</a>
@@ -54,15 +55,15 @@
         <div class="phone" aria-hidden="true">
           <div class="phone-screen">
             <div class="ps-top">
-              <span class="coin-mark small">ف</span>
+              <span class="coin-mark small">ب</span>
               <span class="ps-hello" data-i18n="mock.hello">Hi, Mona</span>
             </div>
             <div class="ps-balance">
-              <span data-i18n="mock.balance">Fakka balance</span>
+              <span data-i18n="mock.balance">Ba2y balance</span>
               <strong data-i18n="mock.amount">EGP 37.75</strong>
             </div>
             <div class="ps-toast">
-              <span class="coin-mark small">+</span>
+              <span class="coin-mark small">ب</span>
               <div>
                 <strong data-i18n="mock.toastT">+ EGP 3.50 received</strong>
                 <small data-i18n="mock.toastS">Change from El-Nour Market</small>
@@ -96,6 +97,20 @@
       </div>
     </section>
 
+    <!-- Proof -->
+    <section class="section alt" id="proof">
+      <div class="container">
+        <h2 class="center" data-i18n="proof.title">Even the government admits it</h2>
+        <p class="center muted narrow" style="margin-inline:auto" data-i18n="proof.sub">The change shortage is real, and Egypt is finally ready to go digital.</p>
+        <div class="proof-grid">
+          <div class="card proof"><strong data-i18n="proof.1v">EGP 2 coin</strong><p data-i18n="proof.1t">launched by the Treasury in April 2026 to ease the small-change shortage.</p></div>
+          <div class="card proof"><strong data-i18n="proof.2v">EGP 300,000</strong><p data-i18n="proof.2t">in small change missing at Cairo Metro every single day.</p></div>
+          <div class="card proof"><strong data-i18n="proof.3v">46.3M</strong><p data-i18n="proof.3t">active mobile wallets in Egypt (Q2 2025), up 29% in a year.</p></div>
+          <div class="card proof"><strong data-i18n="proof.4v">~54%</strong><p data-i18n="proof.4t">of young Egyptians are financially included. Ba2y needs no bank card.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- How it works -->
     <section class="section" id="how">
       <div class="container">
@@ -108,7 +123,7 @@
           </li>
           <li class="card step">
             <span class="step-n">2</span>
-            <h3 data-i18n="how.s2t">Show your Fakka code</h3>
+            <h3 data-i18n="how.s2t">Show your Ba2y code</h3>
             <p data-i18n="how.s2b">The cashier scans your QR code or types in your phone number.</p>
           </li>
           <li class="card step">
@@ -127,9 +142,9 @@
           <span class="tag" data-i18n="aud.cTag">For customers</span>
           <h3 data-i18n="aud.cTitle">Every piaster counts</h3>
           <ul class="checks">
-            <li data-i18n="aud.c1">Collect change from any Fakka shop</li>
+            <li data-i18n="aud.c1">Collect change from any Ba2y shop</li>
             <li data-i18n="aud.c2">Pay with your balance at the next shop</li>
-            <li data-i18n="aud.c3">Send fakka to friends and family</li>
+            <li data-i18n="aud.c3">Send change to friends and family</li>
             <li data-i18n="aud.c4">Round up for charity with one tap</li>
           </ul>
         </div>
@@ -142,7 +157,7 @@
             <li data-i18n="aud.m3">Daily summary of every change sent</li>
             <li data-i18n="aud.m4">Top up your float from your bank or mobile wallet</li>
           </ul>
-          <a class="btn btn-primary" href="app/?role=merchant" data-i18n="aud.mCta">Open merchant mode</a>
+          <a class="btn btn-primary" href="app/?role=shop" data-i18n="aud.mCta">Open merchant mode</a>
         </div>
       </div>
     </section>
@@ -164,8 +179,8 @@
     <section class="section alt" id="faq">
       <div class="container narrow">
         <h2 class="center" data-i18n="faq.title">Questions</h2>
-        <details class="faq"><summary data-i18n="faq.q1">Do I need a bank account?</summary><p data-i18n="faq.a1">No. All you need is a phone number. Your Fakka wallet holds your balance.</p></details>
-        <details class="faq"><summary data-i18n="faq.q2">Is there a minimum or maximum?</summary><p data-i18n="faq.a2">Fakka is designed for small change, from 25 piasters up to EGP 20 per transaction.</p></details>
+        <details class="faq"><summary data-i18n="faq.q1">Do I need a bank account?</summary><p data-i18n="faq.a1">No. All you need is a phone number. Your Ba2y wallet holds your balance.</p></details>
+        <details class="faq"><summary data-i18n="faq.q2">Is there a minimum or maximum?</summary><p data-i18n="faq.a2">Ba2y is designed for small change, from 25 piasters up to EGP 20 per transaction.</p></details>
         <details class="faq"><summary data-i18n="faq.q3">Can I cash out?</summary><p data-i18n="faq.a3">Yes. Once your balance reaches EGP 50 you can move it to a mobile wallet or bank account.</p></details>
         <details class="faq"><summary data-i18n="faq.q4">What does it cost merchants?</summary><p data-i18n="faq.a4">Merchants top up a change float. Pricing will be announced at launch.</p></details>
       </div>
@@ -176,17 +191,18 @@
       <div class="container narrow">
         <div class="card cta-card">
           <h2 data-i18n="wl.title">Be first in line</h2>
-          <p data-i18n="wl.body">Join the waitlist and we'll let you know when Fakka launches in your area.</p>
+          <p data-i18n="wl.body">Join the waitlist and we'll let you know when Ba2y launches in your area.</p>
           <form class="wl-form" id="wl-form">
             <label class="sr-only" for="wl-phone" data-i18n="wl.label">Phone or email</label>
             <input id="wl-phone" name="contact" required data-i18n-placeholder="wl.ph" placeholder="Phone or email">
             <select name="type" aria-label="I am a">
               <option value="customer" data-i18n="wl.customer">I'm a customer</option>
-              <option value="merchant" data-i18n="wl.merchant">I'm a merchant</option>
+              <option value="shop" data-i18n="wl.merchant">I'm a merchant</option>
             </select>
             <button class="btn btn-primary" type="submit" data-i18n="wl.submit">Join waitlist</button>
           </form>
           <p class="wl-done" id="wl-done" hidden data-i18n="wl.done">Thanks! You're on the list.</p>
+          <p class="wl-err" id="wl-err" hidden data-i18n="wl.err">Couldn't save. Check your connection and try again.</p>
         </div>
       </div>
     </section>
@@ -194,25 +210,42 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="brand"><span class="coin-mark small" aria-hidden="true">ف</span><span data-i18n="brand">Fakka</span></div>
-      <p data-i18n="footer.copy">© 2026 Fakka. Your change, digitally.</p>
+      <div class="brand"><span class="coin-mark small" aria-hidden="true">ب</span><span class="wordmark" data-i18n="brand">Ba2y</span></div>
+      <p data-i18n="footer.copy">© 2026 Ba2y. No change? Take it on Ba2y.</p>
     </div>
   </footer>
 
   <script src="assets/site-strings.js"></script>
   <script src="assets/i18n.js"></script>
-  <script>
-    // Waitlist: prototype only. Stores submissions locally until a backend exists.
-    document.getElementById("wl-form").addEventListener("submit", function (e) {
+  <script type="module">
+    // Waitlist: saved to the Ba2y database (Firestore) once firebase-config.js is filled in;
+    // until then it's kept in this browser only.
+    import { firebaseConfig } from "./firebase-config.js";
+    const form = document.getElementById("wl-form");
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(this));
+      const data = Object.fromEntries(new FormData(form));
+      const btn = form.querySelector("button");
+      btn.disabled = true;
       try {
-        const list = JSON.parse(localStorage.getItem("fakka.waitlist") || "[]");
-        list.push({ ...data, at: new Date().toISOString() });
-        localStorage.setItem("fakka.waitlist", JSON.stringify(list));
-      } catch (_) {}
-      this.hidden = true;
-      document.getElementById("wl-done").hidden = false;
+        if (firebaseConfig.apiKey) {
+          const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+          const { initializeApp } = await import(V + "firebase-app.js");
+          const { getFirestore, collection, addDoc, serverTimestamp } = await import(V + "firebase-firestore.js");
+          const db = getFirestore(initializeApp(firebaseConfig));
+          await addDoc(collection(db, "waitlist"), { contact: data.contact.trim().slice(0, 100), type: data.type, lang: document.documentElement.lang, at: serverTimestamp() });
+        } else {
+          const list = JSON.parse(localStorage.getItem("ba2y.waitlist") || "[]");
+          list.push({ ...data, at: new Date().toISOString() });
+          localStorage.setItem("ba2y.waitlist", JSON.stringify(list));
+        }
+        form.hidden = true;
+        document.getElementById("wl-done").hidden = false;
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false;
+        document.getElementById("wl-err").hidden = false;
+      }
     });
   </script>
 </body>

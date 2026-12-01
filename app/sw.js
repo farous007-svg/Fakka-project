@@ -1,8 +1,9 @@
-/* Offline support: cache the app shell, network-first for everything else. */
-const CACHE = "fakka-v1";
+/* Offline shell for Ba2y. Only same-origin files are cached: Firebase traffic
+ * (live database connections) always goes straight to the network. */
+const CACHE = "ba2y-v2";
 const SHELL = [
-  "./", "index.html", "app.css", "app.js", "strings.js", "manifest.webmanifest", "icons/icon.svg",
-  "../assets/base.css", "../assets/i18n.js",
+  "./", "index.html", "app.css", "app.js", "strings.js", "vendor-qr.js", "manifest.webmanifest", "icons/icon.svg",
+  "../assets/base.css", "../assets/i18n.js", "../firebase-config.js",
 ];
 
 self.addEventListener("install", (e) => {
@@ -17,12 +18,12 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        const copy = res.clone();
-        if (res.ok || res.type === "opaque") caches.open(CACHE).then((c) => c.put(e.request, copy));
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
         return res;
       })
       .catch(() => caches.match(e.request))

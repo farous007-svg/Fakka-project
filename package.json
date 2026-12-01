@@ -1,0 +1,14 @@
+{
+  "name": "ba2y",
+  "private": true,
+  "description": "Ba2y (الباقي) — digital change wallet. Static site + Firebase.",
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-ba2y \"node tests/rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.0",
+    "firebase": "10.12.2",
+    "firebase-tools": "^13.0.0"
+  }
+}

@@ -1,12 +1,12 @@
 {
-  "name": "Fakka — Your change, digitally",
-  "short_name": "Fakka",
-  "description": "Receive, spend, send and donate your small change.",
+  "name": "Ba2y — الباقي",
+  "short_name": "Ba2y",
+  "description": "No change? Take it on Ba2y. Receive, spend, send, save and donate your change.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7f4",
-  "theme_color": "#0f8a5f",
+  "background_color": "#f7f8fc",
+  "theme_color": "#2446c7",
   "icons": [
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
