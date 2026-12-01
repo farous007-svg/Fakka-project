@@ -1,8 +1,8 @@
 /* Offline shell for Ba2y. Only same-origin files are cached: Firebase traffic
  * (live database connections) always goes straight to the network. */
-const CACHE = "ba2y-v2";
+const CACHE = "ba2y-v3";
 const SHELL = [
-  "./", "index.html", "app.css", "app.js", "strings.js", "vendor-qr.js", "manifest.webmanifest", "icons/icon.svg",
+  "./", "index.html", "app.css", "app.js", "strings.js", "vendor-qr.js", "manifest.webmanifest", "icons/icon.svg", "logos/food-bank.svg", "logos/57357.svg",
   "../assets/base.css", "../assets/i18n.js", "../firebase-config.js",
 ];
 

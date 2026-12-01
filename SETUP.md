@@ -68,7 +68,16 @@ The rules are what stop anyone from creating money or touching someone else's wa
 4. On the customer phone, scan the QR with the normal camera app, open the link, and tap **Collect it**.
 5. Both screens update instantly. Tap any transaction to see exactly where the money came from and where it went.
 
-**Charity account (for donations):** open `…/app/?role=charity` and sign up, for example as "Resala". It then appears in everyone's **Donate** list.
+**Charity accounts (for donations):** the Donate screen features two partners with logos. Create each account once, from any phone or computer:
+
+| Open this link | Name | Mobile number | PIN |
+|---|---|---|---|
+| `https://farous007-svg.github.io/Fakka-project/app/?role=charity` | Egyptian Food Bank | `01000016060` | any 6 digits (write it down) |
+| same link | 57357 Hospital | `01000057357` | any 6 digits (write it down) |
+
+Log out (⎋, top right) between the two sign-ups. Until an account is created, that charity shows as "Account not set up yet". The logos are in `app/logos/`; to use the official ones, replace `food-bank.svg` and `57357.svg`, or send them to Claude to add.
+
+Any other charity you sign up the same way also appears in the Donate list, below the two featured ones.
 
 ---
 

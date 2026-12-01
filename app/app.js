@@ -286,7 +286,9 @@ function describe(x, uid) {
     donate: ["🤲", out ? "tx.donated" : "tx.donationFrom"],
     topup: ["🏦", "tx.topup"],
   }[x.kind] || ["•", "tx.from"];
-  return { ic: L[0], label: t(L[1], { name }), out: out && x.kind !== "topup" };
+  const f = featured(out ? x.toPhone : x.fromPhone);
+  const label = t(L[1], { name: f ? f[I.lang] || f.en : name });
+  return { ic: f ? logoImg(f, "logo sm") : L[0], label, out: out && x.kind !== "topup" };
 }
 
 function bind(map) {
@@ -472,30 +474,53 @@ function sheetTransfer(kind, prefill) {
   });
 }
 
+/* Featured partner charities, shown first with their logos. Each needs a Ba2y charity
+ * account with this phone number (sign up once at app/?role=charity — see SETUP.md). */
+const FEATURED_CHARITIES = [
+  { phone: "01000016060", en: "Egyptian Food Bank", ar: "بنك الطعام المصري", logo: "logos/food-bank.svg" },
+  { phone: "01000057357", en: "57357 Children's Cancer Hospital", ar: "مستشفى سرطان الأطفال ٥٧٣٥٧", logo: "logos/57357.svg" },
+];
+const featured = (phone) => FEATURED_CHARITIES.find((c) => c.phone === phone);
+const logoImg = (f, cls) => `<img class="${cls || "logo"}" src="${f.logo}" alt="" width="44" height="44">`;
+
 async function sheetDonate(prefill) {
   openSheet("a.donate", `<div class="loading" style="min-height:120px"><span class="spinner"></span></div>`);
-  let charities = [];
+  let others = [];
+  const ready = new Set();
   try {
-    const snap = await getDocs(query(collection(db, "phones"), where("role", "==", "charity")));
-    charities = snap.docs.map((d) => ({ phone: d.id, ...d.data() }));
+    const [snap, ...feat] = await Promise.all([
+      getDocs(query(collection(db, "phones"), where("role", "==", "charity"))),
+      ...FEATURED_CHARITIES.map((c) => getDoc(doc(db, "phones", c.phone))),
+    ]);
+    feat.forEach((d) => { if (d.exists() && d.data().role === "charity") ready.add(d.id); });
+    others = snap.docs.filter((d) => !featured(d.id)).map((d) => ({ phone: d.id, ...d.data() }));
   } catch (e) { console.error(e); }
   if ($("#sheet").hidden) return;
+  const options = [
+    ...FEATURED_CHARITIES.map((c) => ({ phone: c.phone, name: c[I.lang] || c.en, logo: c, ok: ready.has(c.phone) })),
+    ...others.map((c) => ({ phone: c.phone, name: c.name, ok: true })),
+  ];
+  const firstOk = (options.find((o) => o.ok && (!prefill || o.phone === prefill)) || options.find((o) => o.ok) || {}).phone;
   const jarSpare = state.profile.balance % 100;
-  $("#sheet-body").innerHTML = charities.length ? `<form class="stack" id="dn" novalidate>
+  $("#sheet-body").innerHTML = `<form class="stack" id="dn" novalidate>
       <div class="pick-list" role="radiogroup" aria-label="${esc(t("f.charity"))}">
-        ${charities.map((c, i) => `<label class="pick"><input type="radio" name="ch" value="${c.phone}" ${(prefill ? c.phone === prefill : i === 0) ? "checked" : ""}><span aria-hidden="true">🤲</span><span class="grow"><strong>${esc(c.name)}</strong><br>${prettyPhone(c.phone)}</span></label>`).join("")}
+        ${options.map((o) => `<label class="pick${o.ok ? "" : " off"}">
+          <input type="radio" name="ch" value="${o.phone}" ${o.phone === firstOk ? "checked" : ""} ${o.ok ? "" : "disabled"}>
+          ${o.logo ? logoImg(o.logo) : `<span class="logo fallback" aria-hidden="true">🤲</span>`}
+          <span class="grow"><strong>${esc(o.name)}</strong><br>${o.ok ? prettyPhone(o.phone) : `<span class="small muted">${esc(t("d.notReady"))}</span>`}</span></label>`).join("")}
       </div>
       ${amountField("dn-amt", t("hint.available", { v: money(state.profile.balance) }), [...(jarSpare ? [jarSpare] : []), 100, 500])}
       <p class="error" id="dn-err"></p>
-      <button class="btn btn-pink btn-block" type="submit" data-i18n="a.donate"></button>
-    </form>` : `<p class="empty">${esc(t("d.none"))}</p>`;
+      <button class="btn btn-pink btn-block" type="submit" data-i18n="a.donate" ${firstOk ? "" : "disabled"}></button>
+    </form>`;
   I.apply($("#sheet-body"));
   const form = $("#dn");
-  if (!form) return;
   wire(form);
   form.onsubmit = (e) => {
     e.preventDefault();
-    doTransfer("donate", new FormData(form).get("ch"), parseAmount($("#dn-amt").value), $("#dn-err"), e.submitter);
+    const ch = new FormData(form).get("ch");
+    if (!ch) return ($("#dn-err").textContent = t("d.pickOne"));
+    doTransfer("donate", ch, parseAmount($("#dn-amt").value), $("#dn-err"), e.submitter);
   };
 }
 
@@ -675,7 +700,7 @@ function sheetTx(id) {
   const uid = state.profile.uid;
   const d = describe(x, uid);
   const party = (name, phone, isMe, roleKey) => `<div class="party${isMe ? " me" : ""}">
-      <span class="av">${initial(name)}</span>
+      ${featured(phone) ? logoImg(featured(phone), "logo av") : `<span class="av">${initial(name)}</span>`}
       <div class="grow"><small>${esc(t(roleKey))}${isMe ? " · " + esc(t("you")) : ""}</small><strong>${esc(name || "Ba2y")}</strong>${phone ? "<br>" + prettyPhone(phone) : ""}</div></div>`;
   openSheet("tx.details", `<div class="stack">
       <div class="big-amount amt ${d.out ? "out" : "in"}">${money(x.amount, d.out ? "−" : "+")}</div>
